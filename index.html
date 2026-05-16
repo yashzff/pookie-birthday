@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Pookie! 💖</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ffb3d9, #ffcce6, #ffe6f2, #ff99cc);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- THE ORIGINAL MEMORIZED STARS --- */
+        .golden-star {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle, #ffffff 20%, #ffe680 50%, #ffcc00 80%, rgba(255, 204, 0, 0) 100%);
+            clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+            filter: drop-shadow(0 0 8px rgba(255, 230, 128, 0.9));
+            opacity: 0;
+            animation: floatAndTwinkle 10s linear infinite;
+        }
+
+        @keyframes floatAndTwinkle {
+            0% { transform: translateY(105vh) scale(0.3) rotate(0deg); opacity: 0; }
+            12% { opacity: 0.95; }
+            25% { transform: translateY(75vh) scale(1.2) rotate(45deg); filter: drop-shadow(0 0 12px rgba(255, 215, 0, 1)); }
+            50% { transform: translateY(50vh) scale(0.8) rotate(120deg); opacity: 0.7; }
+            75% { transform: translateY(25vh) scale(1.3) rotate(220deg); filter: drop-shadow(0 0 15px rgba(255, 215, 0, 1)); opacity: 0.95; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(0.4) rotate(360deg); opacity: 0; }
+        }
+
+        .burst-glitter {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 30;
+            animation: glitterPop 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes glitterPop {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        .screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1); z-index: 10;
+        }
+
+        .screen.active { opacity: 1; pointer-events: all; }
+
+        .instruction {
+            font-family: 'Caveat', cursive; color: #d63384; font-size: 3.5rem; margin-bottom: 80px;
+            text-align: center; text-shadow: 0 4px 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 105, 180, 0.4);
+            z-index: 20; animation: gentleBounce 2s infinite alternate ease-in-out; transition: opacity 0.5s ease;
+        }
+
+        @keyframes gentleBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-12px); } }
+
+        .popup-text {
+            position: absolute;
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #ff1493;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9), 0 0 15px rgba(255, 182, 193, 0.8);
+            pointer-events: none;
+            z-index: 100;
+            white-space: nowrap;
+            animation: floatMessage 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            font-weight: 700;
+        }
+
+        @keyframes floatMessage {
+            0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(-50%, -120px) scale(1); opacity: 0; }
+        }
+
+        .candle-container { position: relative; cursor: pointer; z-index: 20; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .wax { width: 70px; height: 160px; background: linear-gradient(to right, #fff0f5, #ffd6e8, #fff0f5); border-radius: 15px 15px 8px 8px; box-shadow: inset -5px 0 15px rgba(255, 105, 180, 0.3), 0 15px 25px rgba(255, 105, 180, 0.2); position: relative; }
+        .candle-face { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+        .eye { width: 8px; height: 8px; background: #555; border-radius: 50%; position: relative; }
+        .smile { position: absolute; top: 4px; width: 6px; height: 4px; border-bottom: 2px solid #555; border-radius: 0 0 10px 10px; transition: all 0.4s; }
+        .flame { width: 30px; height: 50px; background: radial-gradient(ellipse at bottom, #ffffff 0%, #ffeb99 20%, #ff9900 60%, rgba(255,0,0,0) 100%); border-radius: 50% 50% 20% 20%; position: absolute; top: -65px; left: 20px; transform-origin: bottom center; animation: flicker 0.12s infinite alternate; }
+        .glow { width: 120px; height: 120px; background: rgba(255, 220, 100, 0.3); border-radius: 50%; position: absolute; top: -100px; left: -25px; filter: blur(25px); animation: pulseGlow 1.5s infinite alternate; }
+        
+        @keyframes flicker { 0% { transform: scale(var(--flame-scale, 1)) rotate(-3deg); } 100% { transform: scale(calc(var(--flame-scale, 1) + 0.05)) rotate(3deg); } }
+
+        #darkness-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #240012; opacity: 0; pointer-events: none; transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1); z-index: 15; }
+
+        .percentage-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px 25px; border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.15);
+            z-index: 20; display: flex; align-items: center; gap: 15px; border: 2px solid #fff;
+            animation: gentleBounce 2s infinite alternate ease-in-out;
+        }
+
+        .percentage-text { font-family: 'Caveat', cursive; font-size: 2.2rem; color: #d63384; font-weight: 700; }
+
+        .canvas-container {
+            position: relative; width: 90vw; max-width: 400px; height: 160vw; max-height: 65vh;
+            border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: imageFloat 4s infinite ease-in-out;
+        }
+
+        @keyframes imageFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 20px; z-index: 2; transition: opacity 0.8s; touch-action: none; }
+        .scratched-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; z-index: 1; }
+
+        #music-control-container {
+            position: fixed; bottom: 30px; display: none; background: rgba(255, 255, 255, 0.92);
+            padding: 14px 28px; border-radius: 100px; box-shadow: 0 15px 40px rgba(214, 51, 132, 0.3);
+            backdrop-filter: blur(15px); z-index: 50; align-items: center; gap: 22px; border: 3px solid #ffb3d9;
+            animation: cloudFloat 3s ease-in-out infinite alternate, popUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cloudFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+
+        .heart-btn-wrapper { width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .heart-btn-wrapper:active { transform: scale(0.7); }
+
+        .css-heart { position: relative; width: 22px; height: 20px; background-color: #ff1493; transform: rotate(-45deg); transition: background-color 0.4s, transform 0.4s; }
+        .css-heart::before, .css-heart::after { content: ""; position: absolute; width: 22px; height: 22px; background-color: #ff1493; border-radius: 50%; }
+        .css-heart::before { top: -11px; left: 0; } .css-heart::after { top: 0; left: 11px; }
+
+        .playing-heart-animation .css-heart { animation: pookieHeartbeat 0.75s infinite cubic-bezier(0.25, 0.8, 0.25, 1); }
+        @keyframes pookieHeartbeat { 0%, 100% { transform: rotate(-45deg) scale(1); } 25% { transform: rotate(-45deg) scale(1.25); } }
+
+        #volume-slider { -webkit-appearance: none; width: 110px; background: transparent; }
+        #volume-slider::-webkit-slider-runnable-track { height: 14px; background: linear-gradient(to right, #ffe6f2, #ff99cc); border-radius: 20px; }
+        #volume-slider::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; background: #ff1493; border-radius: 50%; margin-top: -6px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.4); }
+
+        .pookie-pet {
+            position: absolute; width: 65px; height: auto; z-index: 120; cursor: grab; background: transparent; mix-blend-mode: normal; 
+            user-select: none; touch-action: none; will-change: left, top;
+            /* No transition on left/top for instant mobile response */
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+        }
+        
+        .pookie-pet:active { cursor: grabbing; transform: scale(0.9); }
+
+        .pet-idle-breathing { animation: petSmoothBreath 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+        @keyframes petSmoothBreath { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+
+        .pet-emote-giggle { animation: petSmoothGiggle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate !important; }
+        @keyframes petSmoothGiggle { 0% { transform: scale(1.2) rotate(-8deg); } 100% { transform: scale(1.2) rotate(8deg); } }
+
+        .pet-emote-roll { animation: petSmoothRoll 0.9s cubic-bezier(0.68, -0.6, 0.32, 1.6) forwards !important; }
+        @keyframes petSmoothRoll { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.4); } 100% { transform: rotate(360deg) scale(1); } }
+
+        .dev-credit {
+            position: fixed; bottom: 20px; right: 20px; background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px); padding: 8px 18px; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.9);
+            font-family: 'Caveat', cursive; font-size: 1.3rem; color: #d63384; z-index: 1000;
+        }
+
+        .dev-credit span {
+            font-weight: 700; background: linear-gradient(90deg, #d63384, #ff1493, #ff66b3, #d63384);
+            background-size: 300% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: rainbowFlow 4s linear infinite;
+        }
+        @keyframes rainbowFlow { to { background-position: 300% center; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="screen-1" class="screen active">
+        <h2 class="instruction">Tap to blow it out... ✨</h2>
+        <div class="candle-container" id="candle-btn">
+            <div class="flame" id="flame"></div>
+            <div class="glow" id="glow"></div>
+            <div class="wax">
+                <div class="candle-face">
+                    <div style="width: 8px; height: 8px; background: #555; border-radius: 50%;"></div>
+                    <div id="smile" class="smile"></div>
+                    <div style="width: 8px; height: 8px; background: #555; border-radius: 50%;"></div>
+                </div>
+            </div>
+        </div>
+        <div id="darkness-overlay"></div>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <div class="percentage-container" id="percentage-bar">
+            <span style="font-size: 2rem;">💖</span>
+            <span class="percentage-text" id="scratch-percent">0% revealed</span>
+            <span style="font-size: 2rem;">💖</span>
+        </div>
+        <div class="canvas-container">
+            <canvas id="scratch-canvas"></canvas>
+            <img src="photo.jpg" alt="Surprise" class="scratched-image">
+        </div>
+    </div>
+
+    <div id="music-control-container">
+        <div id="play-pause-btn" class="heart-btn-wrapper"><div class="css-heart"></div></div>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.6">
+    </div>
+
+    <img src="ChatGPT Image May 16, 2026, 09_30_33 AM-Photoroom.jpg" alt="Pet" class="pookie-pet pet-idle-breathing" id="cartoon-pet">
+    <div class="dev-credit">Developed by <span>Yashu</span> ✨</div>
+
+    <audio id="birthday-song" loop><source src="Khat Navjot Ahuja 320 Kbps (mp3cut.net).mp3" type="audio/mpeg"></audio>
+    <audio id="pet-squeak-sound"><source src="cutecatsound.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const candleBtn = document.getElementById('candle-btn'), flame = document.getElementById('flame'), glow = document.getElementById('glow');
+            const darknessOverlay = document.getElementById('darkness-overlay'), screen1 = document.getElementById('screen-1'), screen2 = document.getElementById('screen-2');
+            const instructionText = document.getElementById('instruction-text'), percentText = document.getElementById('scratch-percent'), smile = document.getElementById('smile');
+            const audio = document.getElementById('birthday-song'), musicUI = document.getElementById('music-control-container'), playPauseBtn = document.getElementById('play-pause-btn');
+            const volumeSlider = document.getElementById('volume-slider'), pet = document.getElementById('cartoon-pet'), petSound = document.getElementById('pet-squeak-sound');
+
+            let tapCount = 0;
+            const popupMessages = ["Hehe, almost! 🌸", "A little more! 🎀", "Keep going! 💕", "So close, my love! 💖", "Make a wish! ✨"];
+
+            for (let i = 0; i < 15; i++) {
+                const star = document.createElement('div'); star.classList.add('golden-star');
+                star.style.left = Math.random() * 100 + 'vw'; star.style.animationDelay = Math.random() * 10 + 's';
+                document.body.appendChild(star);
+            }
+
+            function createGlitterBurst(x, y) {
+                for (let i = 0; i < 12; i++) {
+                    const glitter = document.createElement('div');
+                    glitter.classList.add('burst-glitter');
+                    glitter.style.width = '6px'; glitter.style.height = '6px';
+                    glitter.style.background = Math.random() > 0.5 ? '#ffe680' : '#ffffff';
+                    const angle = Math.random() * Math.PI * 2, dist = Math.random() * 80 + 20;
+                    glitter.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+                    glitter.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+                    glitter.style.left = x + 'px'; glitter.style.top = y + 'px';
+                    document.body.appendChild(glitter);
+                    setTimeout(() => glitter.remove(), 800);
+                }
+            }
+
+            // --- FULL SMOOTH MOBILE DRAG LOGIC ---
+            let isDragging = false, startX, startY;
+            
+            function handleStart(e) {
+                isDragging = true;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX, clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                startX = clientX - pet.offsetLeft; startY = clientY - pet.offsetTop;
+                createGlitterBurst(clientX, clientY);
+                petSound.currentTime = 0; petSound.play().catch(()=>{});
+                pet.classList.remove('pet-idle-breathing', 'pet-emote-giggle');
+                void pet.offsetWidth; pet.classList.add('pet-emote-giggle');
+            }
+
+            function handleMove(e) {
+                if(!isDragging) return;
+                // Instant tracking without CSS transition lag
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX, clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                pet.style.left = (clientX - startX) + 'px';
+                pet.style.top = (clientY - startY) + 'px';
+            }
+
+            function handleEnd() { isDragging = false; pet.classList.add('pet-idle-breathing'); }
+
+            pet.addEventListener('mousedown', handleStart); 
+            pet.addEventListener('touchstart', handleStart, {passive: true});
+            window.addEventListener('mousemove', handleMove); 
+            window.addEventListener('touchmove', handleMove, {passive: false}); // Prevent scroll while dragging
+            window.addEventListener('mouseup', handleEnd); 
+            window.addEventListener('touchend', handleEnd);
+
+            playPauseBtn.onclick = () => {
+                if (audio.paused) { audio.play(); playPauseBtn.classList.add('playing-heart-animation'); }
+                else { audio.pause(); playPauseBtn.classList.remove('playing-heart-animation'); }
+            };
+            volumeSlider.oninput = e => audio.volume = e.target.value;
+
+            candleBtn.onclick = e => {
+                if (tapCount >= 5) return;
+                const p = document.createElement('div'); p.classList.add('popup-text'); p.innerText = popupMessages[tapCount];
+                p.style.left = e.pageX + 'px'; p.style.top = e.pageY + 'px'; document.body.appendChild(p);
+                createGlitterBurst(e.pageX, e.pageY); setTimeout(() => p.remove(), 1500);
+                tapCount++;
+                if (tapCount < 5) {
+                    darknessOverlay.style.opacity = tapCount * 0.2;
+                    flame.style.setProperty('--flame-scale', 1 - (tapCount * 0.2));
+                } else {
+                    flame.style.display = 'none'; darknessOverlay.style.opacity = '1';
+                    setTimeout(() => { screen1.classList.remove('active'); screen2.classList.add('active'); darknessOverlay.style.opacity = '0'; setupScratch(); }, 2500);
+                }
+            };
+
+            function setupScratch() {
+                const canvas = document.getElementById('scratch-canvas'), ctx = canvas.getContext('2d'), container = canvas.parentElement;
+                canvas.width = container.offsetWidth; canvas.height = container.offsetHeight;
+                ctx.fillStyle = '#fdfbf0'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.font = '700 24px Quicksand'; ctx.fillStyle = '#d63384'; ctx.textAlign = 'center';
+                ctx.fillText('Scratch for surprise! ✨', canvas.width/2, canvas.height/2);
+
+                let drawing = false;
+                const scratchMove = e => {
+                    if(!drawing) return;
+                    const rect = canvas.getBoundingClientRect(), touch = e.touches ? e.touches[0] : e;
+                    const x = touch.clientX - rect.left, y = touch.clientY - rect.top;
+                    ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x, y, 40, 0, Math.PI * 2); ctx.fill();
+                    
+                    if (Math.random() > 0.96) {
+                        const pix = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+                        let count = 0; for(let i=3; i<pix.length; i+=512) if(pix[i]===0) count++;
+                        let pct = Math.min(Math.round((count/(pix.length/512))*100), 100);
+                        percentText.innerText = pct + "% revealed";
+                        if(pct >= 85) { 
+                            canvas.style.opacity = '0'; audio.play(); musicUI.style.display = 'flex'; 
+                            playPauseBtn.classList.add('playing-heart-animation');
+                            setTimeout(() => { canvas.remove(); document.getElementById('percentage-bar').style.display='none'; }, 1000);
+                        }
+                    }
+                };
+                canvas.onmousedown = canvas.ontouchstart = () => drawing = true;
+                window.onmousemove = window.ontouchmove = scratchMove;
+                window.onmouseup = window.ontouchend = () => drawing = false;
+            }
+            
+            setTimeout(() => {
+                const rect = candleBtn.getBoundingClientRect();
+                pet.style.left = (rect.left - 85) + 'px'; pet.style.top = (rect.bottom - 40) + 'px';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
